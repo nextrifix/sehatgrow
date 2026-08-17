@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-200: #bbf7d0;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+  --color-brand-800: #166534;
+  --color-brand-900: #14532d;
+  --color-brand-950: #052e16;
+
+  --color-earth-50: #fdfaf7;
+  --color-earth-100: #f7ede2;
+  --color-earth-200: #eed5b9;
+  --color-earth-300: #e0b484;
+  --color-earth-400: #cf8b4e;
+  --color-earth-500: #c16928;
+  --color-earth-600: #ab511f;
+  --color-earth-700: #8e3e1c;
+  --color-earth-800: #73321c;
+  --color-earth-900: #5d2b1b;
+  --color-earth-950: #33140d;
+
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+:root {
+  --background: #fcfcfc;
+  --foreground: #1c281d;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --accent: #15803d;
+  --accent-foreground: #ffffff;
+}
+
+.dark {
+  --background: #0b130e;
+  --foreground: #f2f7f3;
+  --card-bg: rgba(11, 19, 14, 0.6);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --accent: #22c55e;
+  --accent-foreground: #022c22;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--card-border);
+}
+
+.glass-navbar {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.dark .glass-navbar {
+  background: rgba(11, 19, 14, 0.8);
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 128, 61, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 128, 61, 0.4);
+}
+
+/* Custom Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.glow-bg {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: pulseGlow 8s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Seasonal sowing wheel animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
